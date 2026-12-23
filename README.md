@@ -13,7 +13,6 @@ the whole array; the rules and the map of every LIB are in `LIB_SYSTEM/LIB_ALPHA
 
 ## Start here
 
-- `Note_From_Owner.txt`: where this came from, in the owner's words.
 - `WHAT_IS_ALL_THIS.txt`: the whole array in 3D-engine terms (the two engines, game cards,
   cellmaps, ComfyUI generation, the LIB_* family).
 - `HOW_TO_USE_APPS.txt`: every program, stack and helper board, which file is current, and what

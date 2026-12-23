@@ -1,7 +1,7 @@
 WHAT IS ALL THIS?
 =================
 The LIB_ARRAY in engine-programmer terms. Written 20 Nov 2026 (Claude). For how to start each
-program, see HOW_TO_USE_APPS.txt; for the owner's own words, Note_From_Owner.txt.
+program, see HOW_TO_USE_APPS.txt.
 
 THE SHORT VERSION
 -----------------
