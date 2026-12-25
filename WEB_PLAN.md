@@ -78,7 +78,7 @@ Each step ends with something to play.
 | Step | What | Done when |
 |---|---|---|
 | **W0** | The spike | done: `web_spike/` |
-| **W1** | Translator: xTalk to JavaScript. xtalk_py already has the parser and a Python writer; it gets a second writer | the same 943 recorded answers come out right; Vector Toss plays at 30 steps a second in the page |
+| **W1** | Translator: xTalk to JavaScript | done, in `OXTBox/LIB_WEB`: the recorded LiveCode answers come out right; all 68 games draw what xtalk_py draws; Vector Toss plays at over 50 pictures a second in the page |
 | **W2** | A public arcade page: choose a game, play it. Sound, pause menu, mouse look, phone buttons | a stranger plays with one click, no install |
 | **W3** | The engine by hand in TypeScript, contract call by call, compared with the old engine picture by picture | the games inside the contract play the same on both |
 | **W4** | The maker: LIB_COMFY's genres on a web node board, "Make a new one", and an AI box that writes game parts | a new game is made and shared without leaving the page |
@@ -102,6 +102,6 @@ W1 before W3 on purpose: the translator saves all 68 games at once and gives the
 
 ## For the owner to decide
 
-1. New repository for this (`LIB_WEB`)? Suggested: yes.
-2. Step W1 first (all old games fast), or W4 first (the maker, on new games only)? Suggested: W1.
+1. New repository for this (`LIB_WEB`)? Decided: yes, it is there.
+2. Step W1 first (all old games fast), or W4 first (the maker, on new games only)? Decided: W1, done.
 3. Which five games must be perfect first?
