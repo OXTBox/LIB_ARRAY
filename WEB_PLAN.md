@@ -79,7 +79,7 @@ Each step ends with something to play.
 |---|---|---|
 | **W0** | The spike | done: `web_spike/` |
 | **W1** | Translator: xTalk to JavaScript | done, in `OXTBox/LIB_WEB`: the recorded LiveCode answers come out right; all 68 games draw what xtalk_py draws; Vector Toss plays at over 50 pictures a second in the page |
-| **W2** | A public arcade page: choose a game, play it. Pause menu, sound, mouse look, "..." menu: done. Next: phone buttons, glow | a stranger plays with one click, no install |
+| **W2** | A public arcade page: choose a game, play it. Pause menu, sound, mouse look, "..." menu, phone buttons: done. Next: put it on a web address, try it on real phones, glow | a stranger plays with one click, no install |
 | **W3** | The engine by hand in TypeScript, contract call by call, compared with the old engine picture by picture | the games inside the contract play the same on both |
 | **W4** | The maker: LIB_COMFY's genres on a web node board, "Make a new one", and an AI box that writes game parts | a new game is made and shared without leaving the page |
 | **W5** | The editors people miss most: BitEditor and cellmaps, Menu Screen Maker, Energy Editor | the owner prefers them to the old ones |
