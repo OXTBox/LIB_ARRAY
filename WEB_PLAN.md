@@ -22,7 +22,7 @@
 | In Chromium: Nine Ball, uDead, Vector Toss | about 5 to 10, 7 and 4 pictures a second: not playable |
 | Where does the time go? | nearly all in Python. Drawing takes 0.3 to 2 thousandths of a second a picture |
 | Time to start in the page | 5 to 10 seconds |
-| How many games stay inside the engine contract? | 14 of 68. The other 54 have debts, but in 44 scripts one is the same call (`Loading.Go`) |
+| How many games stay inside the engine contract? | 45 of 68, not counting `Loading.Go`, a call to the optional loading screen that 44 scripts share. (The checker itself says 14: it counts that call as a debt) |
 
 The six games named were opened in a real browser; keys were tried in Nine Ball and Rock Field only. The machine has no graphics card, so
 an ordinary PC may do better. The drawing-call count can grow when games are played deeper.
@@ -96,7 +96,7 @@ W1 before W3 on purpose: the translator saves all 68 games at once and gives the
 ## Risks
 
 - The translator will meet xTalk's odd corners (text that is a number, chunks, `do`). The recorded answers catch these.
-- 54 games reach outside the contract somewhere. W1 carries them as they are; W3 has to mend them or add the calls.
+- 23 scripts reach outside the contract somewhere, and `Loading.Go` has to become part of it. W1 carries them as they are; W3 has to mend them or add the calls.
 - Licence: scripts made from the GPL engine stay GPL-3.0, on a web page too. An engine written fresh from the contract can be MIT, if it is really
   written fresh and not translated. Worth deciding before W3.
 
