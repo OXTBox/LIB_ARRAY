@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vibecode3D in a web page (spike)</title>
+<style>
+body{margin:0;background:#050805;color:#7dffa0;font:15px/1.5 ui-monospace,Consolas,monospace;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px}
+canvas{width:min(100%,960px);aspect-ratio:4/3;background:#000;border:1px solid #1c5c33;outline:none}
+select{font:inherit;background:#0a140d;color:inherit;border:1px solid #1c5c33;padding:4px 8px}
+#say{white-space:pre-wrap;max-width:960px;min-height:1.5em}
+</style></head><body>
+<label>Game <select id="pick"></select></label>
+<canvas id="c" width="1440" height="1080" tabindex="0"></canvas>
+<div id="say">Loading Python...</div>
+<script src="pyodide.js"></script>
+<script>
+const games=[/*GAMES*/], pick=document.getElementById('pick'), say=t=>document.getElementById('say').textContent=t;
+const name=new URLSearchParams(location.search).get('game')||'Canyon';
+for(const g of games) pick.add(new Option(g,g,g==name,g==name));
+pick.onchange=()=>{location.search='?game='+pick.value};
+const cv=document.getElementById('c'), cx=cv.getContext('2d'), W=720, H=540, meshes=new Map();
+cx.scale(2,2); cx.lineCap='round';
+
+// ---- drawing: the frame is a list of numbers (web_backend.py says what they mean)
+function basis(c){
+  const s=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], n=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)},
+    x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const p=[c[0],c[1],c[2]], f=n(s([c[3],c[4],c[5]],p)), r=n(x(f,[c[6],c[7],c[8]])), u=x(r,f);
+  return {p,f,r,u,k:H/2/Math.tan(c[9]*Math.PI/360)};
+}
+function draw(a){
+  let cam=null; const lines=new Map(), near=0.01;
+  const add=(col,w,x1,y1,x2,y2)=>{const k=col+'|'+w;let p=lines.get(k);if(!p)lines.set(k,p=new Path2D());p.moveTo(x1,y1);p.lineTo(x2,y2)};
+  for(let i=0;i<a.length;){
+    const op=a[i++];
+    if(op==1){cx.fillStyle=`rgb(${a[i]},${a[i+1]},${a[i+2]})`;cx.fillRect(0,0,W,H);i+=3}
+    else if(op==2){cam=basis(a.subarray(i,i+10));i+=10}
+    else if(op==4){add(`rgba(${a[i+5]},${a[i+6]},${a[i+7]},${a[i+8]/255})`,a[i+4]/2,a[i]/SC,a[i+1]/SC,a[i+2]/SC,a[i+3]/SC);i+=9}
+    else if(op==3){
+      const e=meshes.get(a[i]), col=`rgb(${a[i+1]},${a[i+2]},${a[i+3]})`, m=a.subarray(i+4,i+20); i+=20;
+      if(!e||!cam) continue;
+      const V=(o)=>{const x=e[o],y=e[o+1],z=e[o+2];
+        const wx=m[0]*x+m[4]*y+m[8]*z+m[12]-cam.p[0], wy=m[1]*x+m[5]*y+m[9]*z+m[13]-cam.p[1], wz=m[2]*x+m[6]*y+m[10]*z+m[14]-cam.p[2];
+        return [wx*cam.r[0]+wy*cam.r[1]+wz*cam.r[2], wx*cam.u[0]+wy*cam.u[1]+wz*cam.u[2], wx*cam.f[0]+wy*cam.f[1]+wz*cam.f[2]]};
+      for(let o=0;o<e.length;o+=6){
+        let p=V(o),q=V(o+3);
+        if(p[2]<near&&q[2]<near) continue;
+        if(p[2]<near||q[2]<near){const t=(near-p[2])/(q[2]-p[2]),c=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,near];if(p[2]<near)p=c;else q=c}
+        add(col,1,W/2+p[0]/p[2]*cam.k,H/2-p[1]/p[2]*cam.k,W/2+q[0]/q[2]*cam.k,H/2-q[1]/q[2]*cam.k);
+      }
+    }else break;
+  }
+  for(const [k,p] of lines){const [c,w]=k.split('|');cx.strokeStyle=c;cx.lineWidth=Math.max(+w,.5);cx.stroke(p)}
+}
+let SC=2;                                                    // the engine draws its words at twice the size
+
+// ---- the page
+const CODES={ArrowLeft:65361,ArrowUp:65362,ArrowRight:65363,ArrowDown:65364,Escape:65307,Enter:65293,Tab:65289,Backspace:65288,
+  Shift:65505,Control:65507,Alt:65513,' ':32};
+(async()=>{
+  const t0=performance.now();
+  const py=await loadPyodide({indexURL:new URL('.',location.href).href});
+  say('Unpacking the scripts...');
+  py.unpackArchive(await (await fetch('bundle.zip')).arrayBuffer(),'zip',{extractDir:'/home/pyodide'});
+  say('Starting '+name+'...'); await new Promise(r=>setTimeout(r,30));
+  py.runPython(`import sys, os
+os.environ['HOME'] = '/home/pyodide'
+sys.path.insert(0, '/home/pyodide')
+import web_backend
+game = web_backend.Game(${JSON.stringify(name)}, '/home/pyodide/xtalk_py')`);
+  const game=py.globals.get('game'), ready=(performance.now()-t0)/1000;
+  const st=window.stats={name,ready,frames:0,steps:0,py:0,js:0};
+  const key=(e,d)=>{const c=CODES[e.key]||(e.key.length==1?e.key.toLowerCase().charCodeAt(0):0);if(c&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(!e.repeat)game.key(c,d)}};
+  cv.addEventListener('keydown',e=>key(e,true)); cv.addEventListener('keyup',e=>key(e,false));
+  const at=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+  cv.addEventListener('mousemove',e=>game.mouse(0,...at(e))); cv.addEventListener('mousedown',e=>game.mouse(1,...at(e)));
+  cv.addEventListener('mouseup',e=>game.mouse(2,...at(e))); cv.focus();
+  let last=performance.now(), told=last;
+  const step=()=>{
+    const now=performance.now(), ms=Math.min(now-last,100); last=now;
+    const b=game.tick(ms), t1=performance.now(), bytes=b.toJs(); b.destroy();
+    if(bytes.length){
+      const m=game.meshes(); for(const x of m){const l=x.get(1);meshes.set(x.get(0),new Float32Array(l.toJs()));l.destroy();x.destroy()} m.destroy();
+      draw(new Float32Array(bytes.slice().buffer)); st.frames++;
+    }
+    st.steps++; st.py+=t1-now; st.js+=performance.now()-t1;
+    if(now-told>1000){st.errors=game.errors();st.fps=(st.frames-(st.f0||0))/(now-told)*1000;st.f0=st.frames;told=now;
+      say(`${st.fps.toFixed(0)} pictures a second. Click the picture, then use the game's keys. Ready in ${ready.toFixed(1)} s.`+(st.errors!='none'?'\n'+st.errors:''))}
+    requestAnimationFrame(step);
+  }; step();
+})().catch(e=>{say('Stopped: '+e);window.stats={failed:String(e)}});
+</script></body></html>

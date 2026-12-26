@@ -52,6 +52,7 @@ the whole array; the rules and the map of every LIB are in `LIB_SYSTEM/LIB_ALPHA
 
 - `WHAT_IS_ALL_THIS.txt`: the whole array in 3D-engine terms (the two engines, game cards,
   cellmaps, ComfyUI generation, the LIB_* family).
+- `WEB_PLAN.md`: where we go next: the games in a web page, without LiveCode (`web_spike/` is the proof).
 - `HOW_TO_USE_APPS.txt`: every program, stack and helper board, which file is current, and what
   it needs around it.
 
