@@ -124,8 +124,8 @@ THE LIB_* FAMILY (one repository each)
    Dev & AI     LIB_MCP, LIB_XTJSON, xtalk_py, LIB_SPARK, LIB_DEV (boards, browsers),
                 LIB_HOWTO, LIB_TEST, LIB_TRACE, LIB_BUILD, LIB_BAT, LIB_BIN
    House rules  LIB_SYSTEM (LIB_ALPHA.md = the rules and the map of every LIB; ISSUES/ = bugs)
-   Paperwork    LIB_ARRAY (the whole array; get_everything.sh), LIB_PUBLIC (public page,
-                installer, launcher), LIB_USERS (personas), LIB_LLMIN / LIB_LLMOUT (the AI's
+   Paperwork    LIB_ARRAY (the whole array; get_everything.sh), LIB_INSTALLER (the installer), LIB_PUBLIC (public page,
+                launcher), LIB_USERS (personas), LIB_LLMIN / LIB_LLMOUT (the AI's
                 inbox and done pile)
 
 WHERE TO START READING CODE

@@ -20,6 +20,7 @@ Start here: the map of OXTBox, a family of game engines, vector games and tools 
    |---|---|
    | the Game Player kit: one small program that plays any of our games | [LIB_DEV](https://github.com/OXTBox/LIB_DEV) |
    | the Vibecode3D Library, all games in one window (no download yet) | [LIB_PUBLIC](https://github.com/OXTBox/LIB_PUBLIC) |
+   | the Windows installer for it (not out yet) | [LIB_INSTALLER](https://github.com/OXTBox/LIB_INSTALLER) |
    | to read or write a vector game | [LIB_GAMES](https://github.com/OXTBox/LIB_GAMES) |
    | raylib from xTalk scripts | [raylib-xtalk](https://github.com/OXTBox/raylib-xtalk) |
    | energy weapons | [LIB_EMITTERS](https://github.com/OXTBox/LIB_EMITTERS) (Energy Editor) |

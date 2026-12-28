@@ -83,8 +83,8 @@ Vibecode3D Library  (Steam-style library window for the INSTALLED games)
               script: LIB_PUBLIC/launcher/vibe_launcher.livecodescript)
    Does:     every installed title, filtered All / Games / Betas / Tools; Play, Show Folder,
              Verify Files. "Vibecode3D Library.exe -game <folder>" plays one game.
-   Needs:    an install made by LIB_PUBLIC/install/vibeinstall.py (simulated on V:, layout in
-             LIB_PUBLIC/install/LAYOUT.md). It loads the engine from
+   Needs:    an install made by LIB_INSTALLER/vibeinstall.py (simulated on V:, layout in
+             LIB_INSTALLER/LAYOUT.md). It loads the engine from
              vibeapps\common\Vibecode3D Common\Engine\, never from "projects".
    Test:     OXT-BEYOND/tests/t27_vibe_launcher.txt
 
