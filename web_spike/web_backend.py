@@ -10,8 +10,8 @@ IDENT = [1.0 if i % 5 == 0 else 0.0 for i in range(16)]
 class Page:
     """one frame = a list of numbers: 1 clear r,g,b | 2 camera 10 numbers | 3 mesh id r,g,b + 16 | 4 line x,y,x,y,w,r,g,b,a"""
     def __init__(self):
-        self.next = {'mesh': 0, 'tex': 0, 'rt': 0, 'cam': 0}
-        self.cams, self.meshes, self.at = {}, {}, {}
+        self.next = {'mesh': 0, 'tex': 0, 'rt': 0, 'cam': 0, 'shader': 0}
+        self.cams, self.meshes, self.at, self.shaders = {}, {}, {}, {}
         self.new_meshes, self.out, self.done, self.unknown = [], [], None, set()
 
     def new(self, kind):
@@ -104,6 +104,25 @@ def nothing(*_):
     return ''
 
 
+def load_shader(*_):                                 # the glow: handles only, as LIB_WEB/src/draw.ts gives them; nothing is drawn
+    h = P.new('shader')
+    P.shaders[h] = []
+    return h
+
+
+def unload_shader(h, *_):
+    P.shaders.pop(str(h), None)
+    return ''
+
+
+def shader_location(h, name, *_):
+    names = P.shaders.get(str(h))
+    if names is None:
+        return -1
+    names.append(str(name))
+    return len(names) - 1
+
+
 CALLS = {
     'version': lambda *a: 'xt3d web spike', 'settracelogfile': lambda *a: 'true', 'settraceloglevel': nothing,
     'inithidden': nothing, 'iswindowready': lambda *a: 'true', 'settexturefilter': nothing, 'setbackfaceculling': nothing,
@@ -113,6 +132,9 @@ CALLS = {
     'begintexturemode': nothing, 'endtexturemode': nothing, 'clearbackground': clear, 'beginmode3d': begin3d, 'endmode3d': nothing,
     'meshfromtext': mesh_from_text, 'loadmodelfrommesh': model_from_mesh, 'modelsettransform': model_transform,
     'drawmodelwiresex': draw_model, 'drawlineex': draw_line, 'drawtexturepro': nothing, 'rendertextureimagedata': frame_done,
+    'loadshader': load_shader, 'unloadshader': unload_shader, 'getshaderlocation': shader_location,
+    'setshadervaluefloats': nothing, 'setshadervalueint': nothing, 'setshadervaluetexture': nothing,
+    'beginshadermode': nothing, 'endshadermode': nothing, 'beginblendmode': nothing, 'endblendmode': nothing,
 }
 
 
